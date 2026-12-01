@@ -1,9 +1,26 @@
-import { View, Text } from "react-native"
+import { View, StyleSheet } from "react-native"
+import { Header } from "@/components/Header"
+import { AddItem } from "@/components/addItem"
+import { SafeAreaView } from "react-native-safe-area-context"
+import { Colors } from "@/constants/colors"
 
 export default function Home() {
     return (
-        <View>
-            <Text>Shopping List</Text>
-        </View>
+        <SafeAreaView style={styles.container}>
+            <View style={styles.content}>
+                <Header />
+                <AddItem />
+            </View>
+        </SafeAreaView>
     )
 }
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: Colors.background
+    },
+    content: {
+        gap: 15
+    }
+})
