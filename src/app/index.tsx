@@ -3,6 +3,7 @@ import { Header } from "@/components/Header"
 import { AddItem } from "@/components/addItem"
 import { SafeAreaView } from "react-native-safe-area-context"
 import { Colors } from "@/constants/colors"
+import { BottomNavigation } from "@/components/bottomNavigation"
 
 export default function Home() {
     return (
@@ -10,6 +11,7 @@ export default function Home() {
             <View style={styles.content}>
                 <Header />
                 <AddItem />
+                <BottomNavigation/>
             </View>
         </SafeAreaView>
     )

@@ -8,9 +8,9 @@ export const AddItem = () => {
             <Text style={styles.heading}>Add shopping item</Text>
             <Text style={styles.subline}> What do you need to buy?</Text>
             <Text>Item name</Text>
-            <TextInput style={styles.input} placeholder="e.g. Butter" />
+            <TextInput style={styles.input} placeholder="e.g. Butter" placeholderTextColor={'#717171'} />
             <Text>Quantity</Text>
-            <TextInput style={styles.input} placeholder="e.g 2" keyboardType="numeric" />
+            <TextInput style={styles.input} placeholder="e.g 2" placeholderTextColor={'#717171'} keyboardType="numeric" />
             <Pressable style={styles.button}>
                 <Plus size={20} color={Colors.white} />
                 <Text style={styles.buttonText}>Add Item</Text>
