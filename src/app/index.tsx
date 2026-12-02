@@ -1,5 +1,5 @@
 import { View, StyleSheet } from "react-native"
-import { Header } from "@/components/Header"
+import { Header } from "@/components/header"
 import { AddItem } from "@/components/addItem"
 import { SafeAreaView } from "react-native-safe-area-context"
 import { Colors } from "@/constants/colors"
