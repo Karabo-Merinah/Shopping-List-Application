@@ -4,13 +4,15 @@ import { AddItem } from "@/components/addItem"
 import { SafeAreaView } from "react-native-safe-area-context"
 import { Colors } from "@/constants/colors"
 import { BottomNavigation } from "@/components/bottomNavigation"
-import { ShoppingItems } from "@/components/shoppingListItems"
+import { ShoppingList } from "@/components/ShoppingList"
+
 export default function Home() {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.content}>
                 <Header />
                 <AddItem />
+                <ShoppingList/>
             </View>
             <BottomNavigation />
         </SafeAreaView>
