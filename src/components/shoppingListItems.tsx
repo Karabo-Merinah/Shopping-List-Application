@@ -1,5 +1,5 @@
 import { type ShoppingItem } from "../../types/shoppingItem";
-import { View, Text, Pressable, StyleSheet } from "react-native"
+import { View, Text, Pressable, StyleSheet, Alert } from "react-native"
 import { Square, SquareCheck, Pencil, Trash2 } from "lucide-react-native"
 import { Colors } from "@/constants/colors"
 import { useDispatch } from "react-redux"
@@ -11,9 +11,19 @@ export const ShoppingItems = (item: ShoppingItem) => {
 
     // access the Redux dispatch function
     const dispatch = useDispatch<AppDispatch>()
-    // delete the selected shopping item
+    // Ask the user to confirm before deleting an item
     const onDelete = () => {
-        dispatch(deleteItem(item.id))
+        Alert.alert("Delete Item", `Are you sure you want to delete ${item.name}?`,
+            [
+                {
+                    text: "Cancel", style: "cancel"
+                },
+                {
+                    text: "Delete", style: "destructive",
+                    onPress: () => dispatch(deleteItem(item.id))
+                }
+            ]
+        )
     }
 
     return (
