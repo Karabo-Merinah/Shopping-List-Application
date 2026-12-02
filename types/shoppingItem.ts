@@ -1,6 +1,6 @@
 export interface ShoppingItem {
-    id: number;
-    name: string;
-    quantity: number;
+    id: number,
+    name: string,
+    quantity: number,
     purchased: boolean;
 }

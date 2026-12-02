@@ -1,9 +1,10 @@
-import { View, Text, TextInput, Pressable, StyleSheet } from "react-native"
+import { View, Text, TextInput, Pressable, StyleSheet ,KeyboardAvoidingView} from "react-native"
 import { Plus } from "lucide-react-native"
 import { Colors } from "@/constants/colors"
 
 export const AddItem = () => {
     return (
+        <KeyboardAvoidingView>
         <View style={styles.container}>
             <Text style={styles.heading}>Add shopping item</Text>
             <Text style={styles.subline}> What do you need to buy?</Text>
@@ -17,6 +18,7 @@ export const AddItem = () => {
             </Pressable>
 
         </View>
+        </KeyboardAvoidingView>
     )
 }
 const styles = StyleSheet.create({
