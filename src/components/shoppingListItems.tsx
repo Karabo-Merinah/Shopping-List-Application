@@ -2,9 +2,20 @@ import { type ShoppingItem } from "../../types/shoppingItem";
 import { View, Text, Pressable, StyleSheet } from "react-native"
 import { Square, SquareCheck, Pencil, Trash2 } from "lucide-react-native"
 import { Colors } from "@/constants/colors"
+import { useDispatch } from "react-redux"
+import { AppDispatch } from "@/store/store"
+import { deleteItem } from "@/store/shoppingSlice"
 
 
 export const ShoppingItems = (item: ShoppingItem) => {
+
+    // access the Redux dispatch function
+    const dispatch = useDispatch<AppDispatch>()
+    // delete the selected shopping item
+    const onDelete = () => {
+        dispatch(deleteItem(item.id))
+    }
+
     return (
         <View style={styles.container}>
             <Pressable>
@@ -19,7 +30,7 @@ export const ShoppingItems = (item: ShoppingItem) => {
             <Pressable>
                 <Pencil size={18} color={Colors.secondaryText} />
             </Pressable>
-            <Pressable>
+            <Pressable onPress={onDelete}>
                 <Trash2 size={18} color={Colors.primary} />
             </Pressable>
 

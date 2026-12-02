@@ -14,17 +14,21 @@ const shoppingSlice = createSlice({
 
     // functions that update the state
     reducers: {
-
         // add a new item to the shopping list
         addItem: (state, action: PayloadAction<ShoppingItem>
         ) => {
             // add the new item to the state array
             state.push(action.payload)
+        },
+        // deletes a shopping item using its ID
+        deleteItem: (state, action: PayloadAction<number>) => {
+            return state.filter(item => item.id !== action.payload)
         }
     }
-})
+}
+)
 
 // export the generated action creator
-export const { addItem } = shoppingSlice.actions
+export const { addItem, deleteItem } = shoppingSlice.actions
 // export the reducer so it can be added to the Redux store
 export default shoppingSlice.reducer
