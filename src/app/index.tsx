@@ -25,6 +25,7 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.background
     },
     content: {
+        flex:1,
         gap: 15
     }
 })

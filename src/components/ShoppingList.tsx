@@ -2,14 +2,15 @@ import { View, Text, FlatList, StyleSheet } from "react-native"
 import { ShoppingItem } from "../../types/shoppingItem"
 import { ShoppingItems } from "./shoppingListItems"
 import { Colors } from "@/constants/colors"
+import { useSelector } from "react-redux"
+import { RootState } from "@/store/store"
+
 
 export const ShoppingList = () => {
 
-    const items: ShoppingItem[] = [
-        { id: 1, name: "Milk", quantity: 2, purchased: false },
-        { id: 2, name: "Bread", quantity: 1, purchased: true },
-        { id: 3, name: "Butter", quantity: 3, purchased: false }
-    ]
+    // get shopping items from the Redux store
+    const items = useSelector((state: RootState) => state.shopping)
+
     return (
         <View style={styles.container}>
             <View style={styles.direction}>
