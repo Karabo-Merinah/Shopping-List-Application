@@ -1,23 +1,57 @@
-import { View, Text, TextInput, Pressable, StyleSheet ,KeyboardAvoidingView} from "react-native"
+import { View, Text, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, Alert } from "react-native"
 import { Plus } from "lucide-react-native"
 import { Colors } from "@/constants/colors"
+import { useState } from "react"
+import { useDispatch } from "react-redux"
+import { addItem } from "@/store/shoppingSlice"
+import { AppDispatch } from "@/store/store"
+
 
 export const AddItem = () => {
+
+    const [name, setName] = useState("")
+    const [quantity, setQuantity] = useState("")
+    const dispatch = useDispatch<AppDispatch>()
+
+    const addItems = () => {
+        // check if the item name is empty
+        if (name.trim() === "") {
+            Alert.alert("Error", "Please enter an item name")
+            return
+        }
+
+        // check if the quantity is valid
+        if (!Number.isInteger(Number(quantity)) || Number(quantity) <= 0) {
+            Alert.alert("Error", "Please enter a valid quantity")
+            return
+        }
+        // add the new item to Redux
+        dispatch(addItem({
+            id: Date.now(),
+            name: name.trim(),
+            quantity: Number(quantity),
+            purchased: false
+        }))
+        // clear the input fields
+        setName("")
+        setQuantity("")
+        Alert.alert("Success", "Item added successfully")
+    }
     return (
         <KeyboardAvoidingView>
-        <View style={styles.container}>
-            <Text style={styles.heading}>Add shopping item</Text>
-            <Text style={styles.subline}> What do you need to buy?</Text>
-            <Text>Item name</Text>
-            <TextInput style={styles.input} placeholder="e.g. Butter" placeholderTextColor={'#717171'} />
-            <Text>Quantity</Text>
-            <TextInput style={styles.input} placeholder="e.g 2" placeholderTextColor={'#717171'} keyboardType="numeric" />
-            <Pressable style={styles.button}>
-                <Plus size={20} color={Colors.white} />
-                <Text style={styles.buttonText}>Add Item</Text>
-            </Pressable>
+            <View style={styles.container}>
+                <Text style={styles.heading}>Add shopping item</Text>
+                <Text style={styles.subline}> What do you need to buy?</Text>
+                <Text>Item name</Text>
+                <TextInput value={name} onChangeText={setName} style={styles.input} placeholder="e.g. Butter" placeholderTextColor={'#717171'} />
+                <Text>Quantity</Text>
+                <TextInput value={quantity} onChangeText={setQuantity} style={styles.input} placeholder="e.g 2" placeholderTextColor={'#717171'} keyboardType="numeric" />
+                <Pressable style={styles.button} onPress={addItems}>
+                    <Plus size={20} color={Colors.white} />
+                    <Text style={styles.buttonText}>Add Item</Text>
+                </Pressable>
 
-        </View>
+            </View>
         </KeyboardAvoidingView>
     )
 }
