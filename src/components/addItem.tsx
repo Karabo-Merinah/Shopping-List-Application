@@ -2,21 +2,21 @@ import { View, Text, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, Ale
 import { Plus } from "lucide-react-native"
 import { Colors } from "@/constants/colors"
 import { useState } from "react"
-import { useDispatch } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 import { addItem } from "@/store/shoppingSlice"
-import { AppDispatch } from "@/store/store"
+import { AppDispatch, RootState } from "@/store/store"
 
 
 interface AddItemProps {
     onClose: () => void
 }
 
-
 export const AddItem = ({ onClose }: AddItemProps) => {
 
     const [name, setName] = useState("")
     const [quantity, setQuantity] = useState("")
     const dispatch = useDispatch<AppDispatch>()
+    const items = useSelector((state: RootState) => state.shopping)
 
     const addItems = () => {
         // check if the item name is empty
@@ -28,6 +28,15 @@ export const AddItem = ({ onClose }: AddItemProps) => {
         // check if the quantity is valid
         if (!Number.isInteger(Number(quantity)) || Number(quantity) <= 0) {
             Alert.alert("Error", "Please enter a valid quantity")
+            return
+        }
+        // check whether the shopping item already exists
+        const itemExists = items.some(
+            item => item.name.trim().toLowerCase() === name.trim().toLowerCase()
+        )
+        // prevent the user from adding a duplicate item
+        if (itemExists) {
+            Alert.alert("Item already exists", "This item is already in your shopping list. Please update its quantity instead.")
             return
         }
         // add the new item to Redux
