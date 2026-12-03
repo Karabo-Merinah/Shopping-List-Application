@@ -7,18 +7,21 @@ import { AppDispatch } from "@/store/store"
 import { deleteItem, checkPurchased } from "@/store/shoppingSlice"
 import { useState } from "react"
 import { EditItemForm } from "./editItemForm"
+import { usePathname } from "expo-router"
 
 
 export const ShoppingItems = (item: ShoppingItem) => {
 
     const [isEditing, setIsEditing] = useState(false)
+    //get the current page
+    const pathname = usePathname()
     // access the Redux dispatch function
     const dispatch = useDispatch<AppDispatch>()
     // ask the user to confirm before deleting an item
     const onDelete = () => {
         Alert.alert("Delete Item", `Are you sure you want to delete ${item.name}?`,
-            [{text: "Cancel", style: "cancel"},
-            {text: "Delete", style: "destructive",onPress: () => dispatch(deleteItem(item.id))}]
+            [{ text: "Cancel", style: "cancel" },
+            { text: "Delete", style: "destructive", onPress: () => dispatch(deleteItem(item.id)) }]
         )
     }
 
@@ -39,9 +42,12 @@ export const ShoppingItems = (item: ShoppingItem) => {
                 <Text style={[styles.name, item.purchased && styles.purchased]}>{item.name}</Text>
                 <Text style={styles.quantity}>Quantity: {item.quantity}</Text>
             </View>
-            <Pressable onPress={() => setIsEditing(true)}>
-                <Pencil size={20} color={Colors.secondaryText} />
-            </Pressable>
+            {/* only display the edit button on the home page */}
+            {pathname === "/" && (
+                <Pressable onPress={() => setIsEditing(true)}>
+                    <Pencil size={20} color={Colors.secondaryText} />
+                </Pressable>
+            )}
             <Pressable onPress={onDelete}>
                 <Trash2 size={18} color={Colors.primary} />
             </Pressable>
