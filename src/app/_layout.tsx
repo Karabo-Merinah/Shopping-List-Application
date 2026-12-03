@@ -4,30 +4,50 @@ import { store, AppDispatch, RootState } from "@/store/store"
 import { useEffect, useState } from "react"
 import { getItems, saveItems } from "@/storage/shoppingStorage"
 import { savedItems } from "@/store/shoppingSlice"
-import { ActivityIndicator } from "react-native"
+import { ActivityIndicator, Alert } from "react-native"
 
 const ShoppingLayout = () => {
 
     const [isLoaded, setIsLoaded] = useState(false)
     const dispatch = useDispatch<AppDispatch>()
-
-    // get shopping items from Redux
     const items = useSelector((state: RootState) => state.shopping)
-    // load saved items when the application opens
+    // load previously saved shopping items when the application opens
     useEffect(() => {
         const loadItems = async () => {
-            const storedItems = await getItems()
-            dispatch(savedItems(storedItems))
-            setIsLoaded(true)
+            try {
+                // retrieve saved shopping items from AsyncStorage
+                const storedItems = await getItems()
+                // restore the saved shopping items into the store
+                dispatch(savedItems(storedItems))
+                // confirm that loading was successful and allow automatic saving
+                setIsLoaded(true)
+            } catch (error) {
+                console.error("Error loading shopping items:", error)
+                // notify the user that their saved shopping items could not be loaded
+                Alert.alert("Loading failed", "Unable to load your shopping items.")
+            }
         }
+        // call the function to load saved shopping items
         loadItems()
     }, [dispatch])
 
-    // save shopping items whenever they change
+    //  save shopping items whenever the shopping list changes
     useEffect(() => {
-        if (isLoaded) {
-            saveItems(items)
+        const storeItems = async () => {
+            try {
+                // save the updated shopping items from Redux to AsyncStorage
+                await saveItems(items)
+            } catch (error) {
+                console.error("Error saving shopping items:", error)
+                // notify the user that their recent changes could not be saved
+                Alert.alert("Saving failed", "Unable to save your shopping items.")
+            }
         }
+        // only save items after the previously saved items have been successfully loaded
+        if (isLoaded) {
+            storeItems()
+        }
+        // run this effect whenever the shopping items or loading status changes
     }, [items, isLoaded])
 
     // display loading indicator while retrieving items

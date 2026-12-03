@@ -38,11 +38,13 @@ export default function Home() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: Colors.background
+        backgroundColor: Colors.background,
+        paddingHorizontal: 20
     },
     content: {
         flex: 1,
-        gap: 15
+        gap: 15,
+        paddingTop: 10
     },
     overlay: {
         flex: 1,

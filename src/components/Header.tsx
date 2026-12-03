@@ -38,8 +38,7 @@ const styles = StyleSheet.create({
     direction: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: 20
+        alignItems: 'center'
     },
     cart: {
         backgroundColor: Colors.primary,
