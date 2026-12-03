@@ -5,17 +5,19 @@ import { Colors } from "@/constants/colors"
 import { useDispatch } from "react-redux"
 import { AppDispatch } from "@/store/store"
 import { deleteItem } from "@/store/shoppingSlice"
+import { useState } from "react"
+import { EditItemForm } from "./editItemForm"
 
 
 export const ShoppingItems = (item: ShoppingItem) => {
 
+    const [isEditing, setIsEditing] = useState(false)
     // access the Redux dispatch function
     const dispatch = useDispatch<AppDispatch>()
-    // Ask the user to confirm before deleting an item
+    // ask the user to confirm before deleting an item
     const onDelete = () => {
         Alert.alert("Delete Item", `Are you sure you want to delete ${item.name}?`,
-            [
-                {
+            [{
                     text: "Cancel", style: "cancel"
                 },
                 {
@@ -37,13 +39,16 @@ export const ShoppingItems = (item: ShoppingItem) => {
                 <Text style={[styles.name, item.purchased && styles.purchased]}>{item.name}</Text>
                 <Text style={styles.quantity}>Quantity: {item.quantity}</Text>
             </View>
-            <Pressable>
-                <Pencil size={18} color={Colors.secondaryText} />
+            <Pressable onPress={() => setIsEditing(true)}>
+                <Pencil size={20} color={Colors.secondaryText} />
             </Pressable>
             <Pressable onPress={onDelete}>
                 <Trash2 size={18} color={Colors.primary} />
             </Pressable>
-
+            {/* display the edit modal when the pencil button is pressed */}
+            {isEditing && (
+                <EditItemForm item={item} visible={isEditing} onClose={() => setIsEditing(false)} />
+            )}
         </View>
     )
 }
