@@ -1,17 +1,22 @@
-import { StyleSheet, View, Text } from "react-native"
+import { StyleSheet, View, Text, Pressable } from "react-native"
 import { ShoppingCartPlus } from "lucide-react-native"
 import { Colors } from "@/constants/colors"
 
-export const Header = () => {
+
+interface HeaderProps {
+    onAddItem: () => void
+}
+
+export const Header = ({ onAddItem }: HeaderProps) => {
     return (
         <View style={styles.direction}>
             <View style={styles.header_subline}>
                 <Text style={styles.header}>ShopIt</Text>
                 <Text style={styles.subline}>  Your shopping assistant </Text>
             </View>
-            <View style={styles.cart}>
+            <Pressable style={styles.cart} onPress={onAddItem}>
                 <ShoppingCartPlus size={22} color={Colors.white} />
-            </View>
+            </Pressable>
         </View>
     )
 }

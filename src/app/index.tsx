@@ -5,12 +5,16 @@ import { SafeAreaView } from "react-native-safe-area-context"
 import { Colors } from "@/constants/colors"
 import { BottomNavigation } from "@/components/bottomNavigation"
 import { ShoppingList } from "@/components/ShoppingList"
+import { useState } from "react"
 
 export default function Home() {
+
+const [isAdding, setIsAdding] = useState(false)
+
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.content}>
-                <Header />
+                <Header onAddItem={() => setIsAdding(true)} />
                 <AddItem />
                 <ShoppingList/>
             </View>
