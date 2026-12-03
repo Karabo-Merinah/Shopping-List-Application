@@ -42,12 +42,16 @@ const shoppingSlice = createSlice({
             if (item) {
                 item.purchased = !item.purchased
             }
+        },
+        // load saved shopping items into the Redux state
+        savedItems: (state, action: PayloadAction<ShoppingItem[]>) => {
+            return action.payload
         }
     }
 }
 )
 
 // export the generated action creator
-export const { addItem, deleteItem, editItem ,checkPurchased} = shoppingSlice.actions
+export const { addItem, deleteItem, editItem, checkPurchased,savedItems } = shoppingSlice.actions
 // export the reducer so it can be added to the Redux store
 export default shoppingSlice.reducer
