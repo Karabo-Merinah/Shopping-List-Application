@@ -1,4 +1,4 @@
-import { View, Text, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, Alert } from "react-native"
+import { View, Text, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, Alert, Platform } from "react-native"
 import { Plus } from "lucide-react-native"
 import { Colors } from "@/constants/colors"
 import { useState } from "react"
@@ -38,7 +38,7 @@ export const AddItem = () => {
         Alert.alert("Success", "Item added successfully")
     }
     return (
-        <KeyboardAvoidingView>
+        <KeyboardAvoidingView behavior={Platform.OS ==="ios" ? "padding" :"height"}>
             <View style={styles.container}>
                 <Text style={styles.heading}>Add shopping item</Text>
                 <Text style={styles.subline}> What do you need to buy?</Text>
