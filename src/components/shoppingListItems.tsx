@@ -4,7 +4,7 @@ import { Square, SquareCheck, Pencil, Trash2 } from "lucide-react-native"
 import { Colors } from "@/constants/colors"
 import { useDispatch } from "react-redux"
 import { AppDispatch } from "@/store/store"
-import { deleteItem } from "@/store/shoppingSlice"
+import { deleteItem, checkPurchased } from "@/store/shoppingSlice"
 import { useState } from "react"
 import { EditItemForm } from "./editItemForm"
 
@@ -17,23 +17,23 @@ export const ShoppingItems = (item: ShoppingItem) => {
     // ask the user to confirm before deleting an item
     const onDelete = () => {
         Alert.alert("Delete Item", `Are you sure you want to delete ${item.name}?`,
-            [{
-                    text: "Cancel", style: "cancel"
-                },
-                {
-                    text: "Delete", style: "destructive",
-                    onPress: () => dispatch(deleteItem(item.id))
-                }
-            ]
+            [{text: "Cancel", style: "cancel"},
+            {text: "Delete", style: "destructive",onPress: () => dispatch(deleteItem(item.id))}]
         )
     }
 
+    // change the purchased status of the selected item
+    const handlePurchased = () => {
+        dispatch(checkPurchased(item.id))
+    }
     return (
         <View style={styles.container}>
-            <Pressable>
+            <Pressable onPress={handlePurchased}>
                 {item.purchased ? (
-                    <SquareCheck size={22} color={Colors.primary} />
-                ) : (<Square size={22} color={Colors.primary} />)}
+                    <SquareCheck size={24} color={Colors.primary} />
+                ) : (
+                    <Square size={24} color={Colors.secondaryText} />
+                )}
             </Pressable>
             <View style={styles.details}>
                 <Text style={[styles.name, item.purchased && styles.purchased]}>{item.name}</Text>
