@@ -26,14 +26,21 @@ const shoppingSlice = createSlice({
         },
         // update an existing shopping item
         editItem: (state, action: PayloadAction<ShoppingItem>) => {
-
             // find the item using its ID
             const item = state.find(item => item.id === action.payload.id)
-
             // update the item if it exists
             if (item) {
                 item.name = action.payload.name
                 item.quantity = action.payload.quantity
+            }
+        },
+        // mark an item as purchased or unpurchased
+        checkPurchased: (state, action: PayloadAction<number>) => {
+            // find the shopping item using its ID
+            const item = state.find(item => item.id === action.payload)
+            // change the purchased status
+            if (item) {
+                item.purchased = !item.purchased
             }
         }
     }
@@ -41,6 +48,6 @@ const shoppingSlice = createSlice({
 )
 
 // export the generated action creator
-export const { addItem, deleteItem,editItem } = shoppingSlice.actions
+export const { addItem, deleteItem, editItem ,checkPurchased} = shoppingSlice.actions
 // export the reducer so it can be added to the Redux store
 export default shoppingSlice.reducer
