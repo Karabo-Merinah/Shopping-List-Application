@@ -7,7 +7,12 @@ import { addItem } from "@/store/shoppingSlice"
 import { AppDispatch } from "@/store/store"
 
 
-export const AddItem = () => {
+interface AddItemProps {
+    onClose: () => void
+}
+
+
+export const AddItem = ({ onClose }: AddItemProps) => {
 
     const [name, setName] = useState("")
     const [quantity, setQuantity] = useState("")
@@ -35,10 +40,15 @@ export const AddItem = () => {
         // clear the input fields
         setName("")
         setQuantity("")
+
+        //close the modal 
+        onClose()
+
+        //notify the user 
         Alert.alert("Success", "Item added successfully")
     }
     return (
-        <KeyboardAvoidingView behavior={Platform.OS ==="ios" ? "padding" :"height"}>
+        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}>
             <View style={styles.container}>
                 <Text style={styles.heading}>Add shopping item</Text>
                 <Text style={styles.subline}> What do you need to buy?</Text>

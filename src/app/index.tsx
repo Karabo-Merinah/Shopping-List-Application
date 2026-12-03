@@ -1,4 +1,4 @@
-import { View, StyleSheet } from "react-native"
+import { View, StyleSheet, Pressable, Modal } from "react-native"
 import { Header } from "@/components/header"
 import { AddItem } from "@/components/addItem"
 import { SafeAreaView } from "react-native-safe-area-context"
@@ -6,19 +6,31 @@ import { Colors } from "@/constants/colors"
 import { BottomNavigation } from "@/components/bottomNavigation"
 import { ShoppingList } from "@/components/ShoppingList"
 import { useState } from "react"
+import { X } from "lucide-react-native"
+
 
 export default function Home() {
 
-const [isAdding, setIsAdding] = useState(false)
+    const [isAdding, setIsAdding] = useState(false)
 
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.content}>
                 <Header onAddItem={() => setIsAdding(true)} />
-                <AddItem />
-                <ShoppingList/>
+                <ShoppingList />
             </View>
             <BottomNavigation />
+            {/* add item modal */}
+            <Modal visible={isAdding} transparent={true} animationType="fade" onRequestClose={() => setIsAdding(false)}>
+                <View style={styles.overlay}>
+                    <View style={styles.modal}>
+                        <Pressable style={styles.closeButton} onPress={() => setIsAdding(false)}>
+                            <X size={24} color={Colors.text} />
+                        </Pressable>
+                        <AddItem onClose={() => setIsAdding(false)} />
+                    </View>
+                </View>
+            </Modal>
         </SafeAreaView>
     )
 }
@@ -29,7 +41,22 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.background
     },
     content: {
-        flex:1,
+        flex: 1,
         gap: 15
+    },
+    overlay: {
+        flex: 1,
+        backgroundColor: "rgba(0, 0, 0, 0.5)",
+        justifyContent: "center",
+        padding: 20
+    },
+    modal: {
+        backgroundColor: Colors.white,
+        borderRadius: 15,
+        padding: 15
+    },
+    closeButton: {
+        alignSelf: "flex-end",
+        marginBottom: 10
     }
 })
