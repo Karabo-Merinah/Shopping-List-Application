@@ -31,7 +31,7 @@ export const ShoppingItems = (item: ShoppingItem) => {
     }
     return (
         <View style={styles.container}>
-            <Pressable onPress={handlePurchased}>
+            <Pressable onPress={handlePurchased} accessible={true} accessibilityRole="checkbox" accessibilityLabel={item.name} accessibilityHint="Changes the purchased status of this item" accessibilityState={{ checked: item.purchased }}>
                 {item.purchased ? (
                     <SquareCheck size={24} color={Colors.primary} />
                 ) : (
@@ -40,15 +40,15 @@ export const ShoppingItems = (item: ShoppingItem) => {
             </Pressable>
             <View style={styles.details}>
                 <Text style={[styles.name, item.purchased && styles.purchased]}>{item.name}</Text>
-                <Text style={styles.quantity}>Quantity: {item.quantity}</Text>
+                <Text style={styles.quantity}> Quantity: {item.quantity}</Text>
             </View>
             {/* only display the edit button on the home page */}
             {pathname === "/" && (
-                <Pressable onPress={() => setIsEditing(true)}>
+                <Pressable onPress={() => setIsEditing(true)} accessible={true} accessibilityRole="button" accessibilityLabel={`Edit ${item.name}`} accessibilityHint="Opens the form to edit this item">
                     <Pencil size={20} color={Colors.secondaryText} />
                 </Pressable>
             )}
-            <Pressable onPress={onDelete}>
+            <Pressable onPress={onDelete} accessible={true} accessibilityRole="button" accessibilityLabel={`Delete ${item.name}`} accessibilityHint="Opens a delete confirmation dialog" >
                 <Trash2 size={18} color={Colors.primary} />
             </Pressable>
             {/* display the edit modal when the pencil button is pressed */}

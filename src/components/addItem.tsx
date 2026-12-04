@@ -59,17 +59,16 @@ export const AddItem = ({ onClose }: AddItemProps) => {
     return (
         <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}>
             <View style={styles.container}>
-                <Text style={styles.heading}>Add shopping item</Text>
-                <Text style={styles.subline}> What do you need to buy?</Text>
+                <Text style={styles.heading} accessibilityRole="header"> Add shopping item</Text>
+                <Text style={styles.subline}> What do you need to buy? </Text>
                 <Text>Item name</Text>
-                <TextInput value={name} onChangeText={setName} style={styles.input} placeholder="e.g. Butter" placeholderTextColor={'#717171'} />
+                <TextInput value={name} onChangeText={setName} style={styles.input} placeholder="e.g. Butter" placeholderTextColor={'#717171'} accessibilityLabel="Item name" accessibilityHint="Enter the name of the shopping item" />
                 <Text>Quantity</Text>
-                <TextInput value={quantity} onChangeText={setQuantity} style={styles.input} placeholder="e.g 2" placeholderTextColor={'#717171'} keyboardType="numeric" />
-                <Pressable style={styles.button} onPress={addItems}>
+                <TextInput value={quantity} onChangeText={setQuantity} style={styles.input} placeholder="e.g 2" placeholderTextColor={'#717171'} keyboardType="numeric" accessibilityLabel="Quantity" accessibilityHint="Enter the number of items you need" />
+                <Pressable style={styles.button} onPress={addItems} accessible={true} accessibilityRole="button" accessibilityLabel="Add Item" accessibilityHint="Adds the item to your shopping list" >
                     <Plus size={20} color={Colors.white} />
                     <Text style={styles.buttonText}>Add Item</Text>
                 </Pressable>
-
             </View>
         </KeyboardAvoidingView>
     )

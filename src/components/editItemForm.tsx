@@ -11,7 +11,7 @@ interface EditModalProps {
     visible: boolean
     onClose: () => void
 }
-export const EditItemForm= ({ item, visible, onClose }: EditModalProps) => {
+export const EditItemForm = ({ item, visible, onClose }: EditModalProps) => {
 
     const [name, setName] = useState(item.name)
     const [quantity, setQuantity] = useState(item.quantity.toString())
@@ -47,19 +47,19 @@ export const EditItemForm= ({ item, visible, onClose }: EditModalProps) => {
     }
 
     return (
-        <Modal visible={visible} transparent={true}  animationType="fade"  onRequestClose={onClose}>
+        <Modal visible={visible} transparent={true} animationType="fade" onRequestClose={onClose}>
             <View style={styles.overlay}>
-                <View style={styles.modal}>
-                    <Text style={styles.heading}>Edit Item</Text>
+                <View style={styles.modal} accessibilityViewIsModal={true}>
+                    <Text style={styles.heading} accessibilityRole="header">Edit Item</Text>
                     <Text style={styles.label}>Item name</Text>
-                    <TextInput style={styles.input}  value={name} onChangeText={setName}  placeholder="Enter item name"/>
+                    <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Enter item name" accessibilityLabel="Item name" accessibilityHint="Enter the updated item name" />
                     <Text style={styles.label}>Quantity</Text>
-                    <TextInput style={styles.input} value={quantity} onChangeText={setQuantity} keyboardType="numeric" placeholder="Enter quantity"/>
+                    <TextInput style={styles.input} value={quantity} onChangeText={setQuantity} keyboardType="numeric" placeholder="Enter quantity" accessibilityLabel="Quantity" accessibilityHint="Enter the updated quantity" />
                     <View style={styles.buttons}>
-                        <Pressable  style={styles.cancelButton} onPress={onClose}>
+                        <Pressable style={styles.cancelButton} onPress={onClose} accessible={true} accessibilityRole="button" accessibilityLabel="Cancel" accessibilityHint="Closes the form without saving changes" >
                             <Text style={styles.cancelText}>Cancel</Text>
                         </Pressable>
-                        <Pressable  style={styles.saveButton}  onPress={handleEdit}>
+                        <Pressable style={styles.saveButton} onPress={handleEdit} accessible={true} accessibilityRole="button" accessibilityLabel="Save Changes" accessibilityHint="Saves the updated shopping item">
                             <Text style={styles.saveText}>Save Changes</Text>
                         </Pressable>
 

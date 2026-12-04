@@ -20,11 +20,10 @@ export default function Home() {
                 <ShoppingList />
             </View>
             <BottomNavigation />
-            {/* add item modal */}
-            <Modal visible={isAdding} transparent={true} animationType="fade" onRequestClose={() => setIsAdding(false)}>
+            <Modal visible={isAdding} transparent={true} animationType="fade" onRequestClose={() => setIsAdding(false)} >
                 <View style={styles.overlay}>
-                    <View style={styles.modal}>
-                        <Pressable style={styles.closeButton} onPress={() => setIsAdding(false)}>
+                    <View style={styles.modal} accessibilityViewIsModal={true}>
+                        <Pressable style={styles.closeButton} onPress={() => setIsAdding(false)} accessible={true} accessibilityRole="button" accessibilityLabel="Close add item form" accessibilityHint="Closes the form without adding an item" >
                             <X size={24} color={Colors.text} />
                         </Pressable>
                         <AddItem onClose={() => setIsAdding(false)} />

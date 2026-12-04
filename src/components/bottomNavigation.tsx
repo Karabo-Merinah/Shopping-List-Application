@@ -9,17 +9,17 @@ export const BottomNavigation = () => {
 
     return (
         <View style={styles.container}>
-            <Pressable style={[styles.button, pathname === "/" && styles.active]} onPress={() => router.replace("/")} >
+            <Pressable style={[styles.button, pathname === "/" && styles.active]} onPress={() => router.replace("/")} accessible={true} accessibilityRole="button" accessibilityLabel="Home" accessibilityHint="Opens the shopping list page" accessibilityState={{ selected: pathname === "/" }}  >
                 <House size={22} color={pathname === "/" ? Colors.white : Colors.secondaryText} />
-                <Text style={[styles.label, pathname === "/" && styles.activeText]}> Home  </Text>
+                <Text style={[styles.label, pathname === "/" && styles.activeText]}> Home</Text>
             </Pressable>
-            <Pressable style={[styles.button, pathname === "/purchased" && styles.active]} onPress={() => router.replace("/purchased")} >
+            <Pressable style={[styles.button, pathname === "/purchased" && styles.active]} onPress={() => router.replace("/purchased")} accessible={true} accessibilityRole="button" accessibilityLabel="Purchased" accessibilityHint="Opens the purchased items page" accessibilityState={{ selected: pathname === "/purchased" }} >
                 <ShoppingBag size={22} color={pathname === "/purchased" ? Colors.white : Colors.secondaryText} />
                 <Text style={[styles.label, pathname === "/purchased" && styles.activeText]}> Purchased </Text>
             </Pressable>
-            <Pressable style={[styles.button, pathname === "/settings" && styles.active]} onPress={() => router.replace("/settings")}>
+            <Pressable style={[styles.button, pathname === "/settings" && styles.active]} onPress={() => router.replace("/settings")} accessible={true} accessibilityRole="button" accessibilityLabel="Settings" accessibilityHint="Opens the application settings page" accessibilityState={{ selected: pathname === "/settings" }} >
                 <Settings size={22} color={pathname === "/settings" ? Colors.white : Colors.secondaryText} />
-                <Text style={[styles.label, pathname === "/settings" && styles.activeText]}> Settings </Text>
+                <Text style={[styles.label, pathname === "/settings" && styles.activeText]}> Settings</Text>
             </Pressable>
         </View>
     )

@@ -11,16 +11,15 @@ export const Header = ({ onAddItem }: HeaderProps) => {
     return (
         <View style={styles.direction}>
             <View style={styles.header_subline}>
-                <Text style={styles.header}>ShopIt</Text>
-                <Text style={styles.subline}>  Your shopping assistant </Text>
+                <Text style={styles.header} accessibilityRole="header"> ShopIt</Text>
+                <Text style={styles.subline}>Your shopping assistant</Text>
             </View>
-            <Pressable style={styles.cart} onPress={onAddItem}>
+            <Pressable style={styles.cart} onPress={onAddItem} accessible={true} accessibilityRole="button" accessibilityLabel="Add shopping item" accessibilityHint="Opens the add item form" >
                 <ShoppingCartPlus size={22} color={Colors.white} />
             </Pressable>
         </View>
     )
 }
-
 const styles = StyleSheet.create({
     header_subline: {
         flexDirection: 'column',
