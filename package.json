@@ -31,8 +31,12 @@
     "react-native-worklets": "0.13.0",
     "react-redux": "^9.3.1"
   },
-  "jest": {
-    "preset": "jest-expo"
+"jest": {
+    "preset": "jest-expo",
+    "testEnvironment": "node",
+    "testEnvironmentOptions": {
+        "customExportConditions": ["node", "node-addons"]
+    }
 },
   "devDependencies": {
     "@types/jest": "30.0.0",
